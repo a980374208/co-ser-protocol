@@ -86,6 +86,7 @@ message MeetingInfoSetting {
   MeetingInfo info = 1;
   MeetingSetting setting = 2;
   MeetingRepeatInfo repeatInfo = 3;
+  optional bool e2eeRequired = 4; // Absent when the stored policy is unknown.
 }
 
 message UserInfo {
@@ -107,11 +108,13 @@ message BookMeetingReq {
   CreatorDefinedMeetingInfo creatorDefinedMeetingInfo = 2;
   MeetingSetting setting = 3;
   MeetingRepeatInfo repeatInfo = 4;
+  optional bool e2eeRequired = 5; // Absent when the stored policy is unknown.
 }
 
 // Response after booking a meeting.
 message BookMeetingResp {
   MeetingInfoSetting detail = 1;
+  optional bool e2eeRequired = 2; // Absent when the stored policy is unknown.
 }
 
 // Request to create an immediate meeting.
@@ -119,12 +122,14 @@ message CreateImmediateMeetingReq {
   string creatorUserID = 1;
   CreatorDefinedMeetingInfo creatorDefinedMeetingInfo = 2;
   MeetingSetting setting = 3;
+  optional bool e2eeRequired = 4; // Absent when the stored policy is unknown.
 }
 
 // Response after creating an immediate meeting.
 message CreateImmediateMeetingResp {
   MeetingInfoSetting detail = 1;
   LiveKit liveKit = 2;
+  optional bool e2eeRequired = 3; // Absent when the stored policy is unknown.
 }
 
 // Request to join a meeting.
@@ -137,6 +142,7 @@ message JoinMeetingReq {
 // Response after joining a meeting.
 message JoinMeetingResp {
   LiveKit liveKit = 1;
+  optional bool e2eeRequired = 2; // Absent when the stored policy is unknown.
 }
 
 // Request to get a specific meeting token.
@@ -149,6 +155,7 @@ message GetMeetingTokenReq {
 message GetMeetingTokenResp {
   string meetingID = 1;
   LiveKit liveKit = 2;
+  optional bool e2eeRequired = 3; // Absent when the stored policy is unknown.
 }
 
 // Request to leave a meeting.
