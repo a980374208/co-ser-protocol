@@ -2,6 +2,7 @@ package meeting
 
 import (
 	"context"
+	"encoding/json"
 	"net"
 	"testing"
 	"time"
@@ -14,6 +15,31 @@ import (
 
 type policyWireServer struct {
 	UnimplementedMeetingServiceServer
+}
+
+func TestPolicyJSONPresence(t *testing.T) {
+	on, off := true, false
+	for _, state := range []*bool{nil, &off, &on} {
+		for _, msg := range []any{
+			&MeetingInfoSetting{E2EeRequired: state},
+			&BookMeetingReq{E2EeRequired: state}, &BookMeetingResp{E2EeRequired: state},
+			&CreateImmediateMeetingReq{E2EeRequired: state}, &CreateImmediateMeetingResp{E2EeRequired: state},
+			&JoinMeetingResp{E2EeRequired: state}, &GetMeetingTokenResp{E2EeRequired: state},
+		} {
+			data, err := json.Marshal(msg)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var fields map[string]any
+			if err := json.Unmarshal(data, &fields); err != nil {
+				t.Fatal(err)
+			}
+			value, present := fields["e2eeRequired"]
+			if present != (state != nil) || (state != nil && value != *state) {
+				t.Fatalf("%T: E2EE JSON presence or value changed", msg)
+			}
+		}
+	}
 }
 
 func (policyWireServer) BookMeeting(_ context.Context, req *BookMeetingReq) (*BookMeetingResp, error) {

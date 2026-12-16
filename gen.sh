@@ -35,7 +35,7 @@ for name in "${PROTO_NAMES[@]}"; do
 done
 
 if [ "$(uname -s)" == "Darwin" ]; then
-    find . -type f -name '*.pb.go' -exec sed -i '' 's/,omitempty"`/\"\`/g' {} +
+    find . -type f -name '*.pb.go' -exec sed -i '' '/json:"e2eeRequired,omitempty"/!s/,omitempty"`/\"\`/g' {} +
 else
-    find . -type f -name '*.pb.go' -exec sed -i 's/,omitempty"`/\"\`/g' {} +
+    find . -type f -name '*.pb.go' -exec sed -i '/json:"e2eeRequired,omitempty"/!s/,omitempty"`/\"\`/g' {} +
 fi

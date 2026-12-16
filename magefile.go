@@ -563,7 +563,7 @@ func getToolPath(name string) (string, error) {
 func removeOmitemptyTags() error {
 	// protoGoDir := filepath.Join(protoDir, GO) // "./proto/go"
 
-	re := regexp.MustCompile(`,\s*omitempty`)
+	re := regexp.MustCompile(`(json:"e2eeRequired,omitempty")|,\s*omitempty`)
 
 	return filepath.Walk(".", func(path string, info os.FileInfo, err error) error {
 		if err != nil {
@@ -577,7 +577,7 @@ func removeOmitemptyTags() error {
 				return err
 			}
 
-			output := re.ReplaceAllString(string(input), "")
+			output := re.ReplaceAllString(string(input), "$1")
 
 			// check replace is happened
 			if string(input) != output {

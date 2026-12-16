@@ -652,7 +652,7 @@ type MeetingInfoSetting struct {
 	Info          *MeetingInfo           `protobuf:"bytes,1,opt,name=info,proto3" json:"info"`
 	Setting       *MeetingSetting        `protobuf:"bytes,2,opt,name=setting,proto3" json:"setting"`
 	RepeatInfo    *MeetingRepeatInfo     `protobuf:"bytes,3,opt,name=repeatInfo,proto3" json:"repeatInfo"`
-	E2EeRequired  *bool                  `protobuf:"varint,4,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired"` // Absent when the stored policy is unknown.
+	E2EeRequired  *bool                  `protobuf:"varint,4,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired,omitempty"` // Absent when the stored policy is unknown.
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -835,7 +835,7 @@ type BookMeetingReq struct {
 	CreatorDefinedMeetingInfo *CreatorDefinedMeetingInfo `protobuf:"bytes,2,opt,name=creatorDefinedMeetingInfo,proto3" json:"creatorDefinedMeetingInfo"`
 	Setting                   *MeetingSetting            `protobuf:"bytes,3,opt,name=setting,proto3" json:"setting"`
 	RepeatInfo                *MeetingRepeatInfo         `protobuf:"bytes,4,opt,name=repeatInfo,proto3" json:"repeatInfo"`
-	E2EeRequired              *bool                      `protobuf:"varint,5,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired"` // Absent when the stored policy is unknown.
+	E2EeRequired              *bool                      `protobuf:"varint,5,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired,omitempty"` // Absent when the stored policy is unknown.
 	unknownFields             protoimpl.UnknownFields
 	sizeCache                 protoimpl.SizeCache
 }
@@ -909,7 +909,7 @@ func (x *BookMeetingReq) GetE2EeRequired() bool {
 type BookMeetingResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Detail        *MeetingInfoSetting    `protobuf:"bytes,1,opt,name=detail,proto3" json:"detail"`
-	E2EeRequired  *bool                  `protobuf:"varint,2,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired"` // Absent when the stored policy is unknown.
+	E2EeRequired  *bool                  `protobuf:"varint,2,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired,omitempty"` // Absent when the stored policy is unknown.
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -964,7 +964,7 @@ type CreateImmediateMeetingReq struct {
 	CreatorUserID             string                     `protobuf:"bytes,1,opt,name=creatorUserID,proto3" json:"creatorUserID"`
 	CreatorDefinedMeetingInfo *CreatorDefinedMeetingInfo `protobuf:"bytes,2,opt,name=creatorDefinedMeetingInfo,proto3" json:"creatorDefinedMeetingInfo"`
 	Setting                   *MeetingSetting            `protobuf:"bytes,3,opt,name=setting,proto3" json:"setting"`
-	E2EeRequired              *bool                      `protobuf:"varint,4,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired"` // Absent when the stored policy is unknown.
+	E2EeRequired              *bool                      `protobuf:"varint,4,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired,omitempty"` // Absent when the stored policy is unknown.
 	unknownFields             protoimpl.UnknownFields
 	sizeCache                 protoimpl.SizeCache
 }
@@ -1032,7 +1032,7 @@ type CreateImmediateMeetingResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Detail        *MeetingInfoSetting    `protobuf:"bytes,1,opt,name=detail,proto3" json:"detail"`
 	LiveKit       *LiveKit               `protobuf:"bytes,2,opt,name=liveKit,proto3" json:"liveKit"`
-	E2EeRequired  *bool                  `protobuf:"varint,3,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired"` // Absent when the stored policy is unknown.
+	E2EeRequired  *bool                  `protobuf:"varint,3,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired,omitempty"` // Absent when the stored policy is unknown.
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1153,7 +1153,7 @@ func (x *JoinMeetingReq) GetPassword() string {
 type JoinMeetingResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	LiveKit       *LiveKit               `protobuf:"bytes,1,opt,name=liveKit,proto3" json:"liveKit"`
-	E2EeRequired  *bool                  `protobuf:"varint,2,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired"` // Absent when the stored policy is unknown.
+	E2EeRequired  *bool                  `protobuf:"varint,2,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired,omitempty"` // Absent when the stored policy is unknown.
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1260,7 +1260,7 @@ type GetMeetingTokenResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MeetingID     string                 `protobuf:"bytes,1,opt,name=meetingID,proto3" json:"meetingID"`
 	LiveKit       *LiveKit               `protobuf:"bytes,2,opt,name=liveKit,proto3" json:"liveKit"`
-	E2EeRequired  *bool                  `protobuf:"varint,3,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired"` // Absent when the stored policy is unknown.
+	E2EeRequired  *bool                  `protobuf:"varint,3,opt,name=e2eeRequired,proto3,oneof" json:"e2eeRequired,omitempty"` // Absent when the stored policy is unknown.
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
