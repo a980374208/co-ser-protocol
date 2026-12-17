@@ -172,7 +172,7 @@ message LeaveMeetingResp {
 message EndMeetingReq {
   string meetingID = 1;
   string userID = 2;
-  MeetingEndType endType = 3;
+  optional MeetingEndType endType = 3;
 }
 
 // Response after ending a meeting.
@@ -327,7 +327,7 @@ message NotifyMeetingData {
 message KickOffMeetingData {
   string userID = 1;
   string nickname = 2;
-  KickOffReason reasonCode = 3;
+  optional KickOffReason reasonCode = 3;
   string reason = 4;
 }
 

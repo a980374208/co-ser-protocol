@@ -563,7 +563,7 @@ func getToolPath(name string) (string, error) {
 func removeOmitemptyTags() error {
 	// protoGoDir := filepath.Join(protoDir, GO) // "./proto/go"
 
-	re := regexp.MustCompile(`(json:"e2eeRequired,omitempty")|,\s*omitempty`)
+	re := regexp.MustCompile(`((?:json:"e2eeRequired|enum=openmeeting\.meeting\.[A-Za-z]+,oneof" json:"[A-Za-z]+),omitempty")|,\s*omitempty`)
 
 	return filepath.Walk(".", func(path string, info os.FileInfo, err error) error {
 		if err != nil {
